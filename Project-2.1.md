@@ -12,17 +12,17 @@ For context switching between process, first the process A has to context switch
 
 * Context Switching between process:
 
-![image](uploads/49df6dcff3f1c89c863d61f31903bb3f/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/5.png)
 
 * Context Switching between threads:
 
-![image](uploads/fe915e01669ad698a40eac8b8067f733/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/6.png)
 
 ## 2. POSIX Thread
 
 By definition, POSIX threads is an execution model that allows a program to run and control multiple functions at a time. Which means, the program will execute 2 or more function at a single time frame in a parallel mannerism. The difference between the standard serial program execution, where program executes the program line by line and threaded execution can be visualized as below.
 
-![image](uploads/f435606934caac62bf86b39e00b62e34/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/7.png)
 
 There are some API provided to handle the pthreads:
 
