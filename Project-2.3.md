@@ -176,15 +176,15 @@ After running the test code for a few times, it seems that 4 tests out of 14 fai
 
 * `racingtest`, `basictest`, `jointest1`, `jointest2`, `stresstest`
 
-![image](uploads/82fdf14598f78c8d064852bd54bf519d/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/9.png)
 
 * `exittest1`, `exittest2`, `forktest`
 
-![image](uploads/d8ffd92c3564d5c3ebd2417643b04984/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/10.png)
 
 * `sbrktest`, `sleeptest`
 
-![image](uploads/d99c6027824e4b95a16c5a98d5795625/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/11.png)
 
 ## 4. Failed tests
 
