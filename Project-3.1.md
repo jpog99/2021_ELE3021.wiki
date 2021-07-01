@@ -135,10 +135,10 @@ log_write(struct buf *b)
 
 1. Buffered log check
 
-![image](uploads/9d795de6a9c29fd87fa1380c2d9943fb/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/12.png)
 
 2. Sync check
 
-![image](uploads/3e383215b044e0b77bdf4e3d1c571796/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/13.png)
 
 We passed the buffered log check. Unfortunately, we failed the sync check. 
