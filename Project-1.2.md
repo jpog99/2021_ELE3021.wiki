@@ -18,7 +18,7 @@ Multilevel Feedback Queue or MLFQ scheduling is based on multiple levels and eac
 ### 2. Design of MLFQ
 For this project, our MLFQ scheduler consist of 3 levels which are top, middle, and low priority. For each level, they will be assigned with different time quanta (time limit until the process give up the CPU and for RR scheduling) and to prevent the gaming of our scheduler, time allotments (time limit until the process kicked down to lower priority) are also assigned. For top priority, we will give 1 tick and 5 ticks for time quanta and time allotment respectively. For middle priority, 2 ticks for time quanta and 10 ticks of time allotment and finally for lowest priority, 4 ticks of time quanta and no time allotment since no processes can be kicked down to lower priority in this level.
 
-![image](uploads/4e89e39f431adc9e2409c03ae92a9f57/image.png) 
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/4.png) 
 
 For the context switching between the processes of the same level, we will use the Round Robin scheduling to alternate the CPU usage between the process for better response time and amortize the the cost of switching. 
 
