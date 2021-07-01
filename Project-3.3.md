@@ -127,4 +127,4 @@ sys_pwrite(void)
 
 ## Result
 
-![image](uploads/f6073ee4d7cea8407078a364d43e74da/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/23.png)
