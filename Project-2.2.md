@@ -327,4 +327,4 @@ int sys_thread_join(void)
 
 ## 5. `test_thread.c` Result
 
-![image](uploads/956e2375f2671398c2c945ef90948531/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/8.png)
