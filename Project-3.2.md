@@ -5,14 +5,14 @@ In this milestone, we are required to increase the maximum file size that can be
 
 The default only uses single indirect pointers to push the maximum file size. Hence, to increase the current maximum size farther, all we need is implementing additional double indirect and triple indirect pointers.
 
-![image](uploads/9b3c960bc4a523fccf198cd14eef3de4/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/14.png)
 
 ## Design
 * `inode` and `dinode` struct
 
 To implement the double and triple indirect pointers, first we will need to see the structure of the default inode. It has 12 direct pointers and 1 for indirect pointers. All we need to do is **reducing the number of direct pointers by 2** (which now equals 10) to allocate the double and triple indirect pointers respectively. Since we still need 13 `addrs` and the `NDIRECT` has changed to 10, hence to support this change, the data block that holds the address in the struct of `inode` and `dinode` need to be increased by 2 (`addrs[NDIRECT+1]` to `addrs[NDIRECT+3]`). 
 
-![image](uploads/73aaec958fb77644a7bab8108428ba82/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/15.png)
 
 * `FSSIZE`
 
@@ -22,7 +22,7 @@ The size of file system in blocks will be increased from the default 100 to 4000
 
 As explained before, we will change the constant for direct pointers number from 12 to 10 to support double and triple indirect pointers. Then we will define new constants for double and triple indirect, `NDINDIRECT` and `NTINDIRECT` respectively. `NDINDIRECT` will have a value of 128\*128 since it contains 128 pointers each for every 128 indirect pointers. Same goes to `NTINDIRECT` which have a value of 128\*128\*128. Finally, our new maximum file size will be the sum of all pointers multiplied by 512 bytes each, which brings us to a total of:
 
-![image](uploads/8d7f9dd5aba0f190976b0d79d2fe6e43/image.png) 
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/16.png) 
 
 * `bmap()` 
 
@@ -32,19 +32,19 @@ For double indirect pointers, we will separate the address into 2 parts to find 
 
 For example, say our `bn` (block number) was 150 which will have to use the double indirect pointers. The first index will be **150\128 = 1** and the second index will be **150%128 = 22**. 
 
-![image](uploads/eb25d641e8cb08e694927f08de07acfa/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/17.png)
 
 For triple indirect pointers, we will have to calculate for 3 indexes that leads us to the data block. We will use `bn/NDINDIRECT`, `(bn % NDINDIRECT)/NINDIRECT` and `bn % NINDIRECT` for first, second, and third indexes respectively. 
 
 For example, say the `bn` is 1,000,000. To find the data block, our first index will be **1,000,000/(128*128) = 61**. The second index will be **[1,000,000 % (128*128)]/128 = 4** and finally the third index is **1,000,000 % 128 = 64**.
 
-![image](uploads/311e5d063e86cb24ffd99254f7e9bd33/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/18.png)
 
 * `itrunc()`
 
 This function is used to truncate the pointers, in other words, free the inode when it has no links to it and has no in-memory reference to it. Once again, we will need this function to support the double and triple indirect pointers. It will be done by freeing every pointers in the path to reach the data block one by one.
 
-![image](uploads/c823b906a662049e6f91597398388060/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/19.png)
 
 ## Implementation
 
@@ -240,14 +240,14 @@ For triple indirect pointers:
 
 ### 1. Create test
 
-![image](uploads/e9f6c6b871d086523754a9c843c1ae15/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/20.png)
 
 ### 2. Read test
 
-![image](uploads/f864cd08aa6a32a22c8819f4cceef073/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/21.png)
 
 ## 3. Stress test
 
-![image](uploads/567fc22ea824cf66fd9f14dc83b6e42a/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/22.png)
 
 We passed the create test and read test. Unfortunately, we encountered a panic during stress test.
