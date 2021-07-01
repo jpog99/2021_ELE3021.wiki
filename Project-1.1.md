@@ -391,7 +391,7 @@ sys_set_cpu_share(void)
 
 To test our new scheduler, we are given a test code ``test_scheduler.c`` which will use both MLFQ and Stride scheduler and prints out the ``cnt value`` which have been accumulated during the whole workload lifetime. 
 
-![image](uploads/e2f640c2f4c3e9e1c6a7652fba860d96/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/1.png)
 
 ### a) Expected Result
 
@@ -406,9 +406,9 @@ If we want our scheduler to work properly, we need to make sure these things to 
 
 To get the accurate result, I ran the ``test_scheduler`` program 10 times and calculate the mean of the result for each scheduler mode. The result is as below:
 
-![image](uploads/214e42224cc4d58675f37fbbf22e86e3/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/2.png)
 
-![image](uploads/c97d00704a6aac7f3964ba1ce4803c9f/image.png)
+![image](https://github.com/jpog99/2021_ELE3021/blob/master/img/3.png)
 
 ### c) Comparing Expected Result and Actual Result
 
